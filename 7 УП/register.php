@@ -15,7 +15,7 @@ $errors = [];
 
 $countries = ['Россия', 'США', 'Казахстан', 'Москва'];
 
-if (!empty($_POST['login']) and !empty($_POST['password']) and !empty($_POST['email']) and !empty($_POST['birthday']) and !empty($_POST['confirm'])) {
+if (!empty($_POST['login']) and !empty($_POST['password']) and !empty($_POST['email']) and !empty($_POST['birthday']) and !empty($_POST['confirm']) and !empty($_POST['name']) and !empty($_POST['surname']) and !empty($_POST['patronymic'])) {
     if ($_POST['password'] == $_POST['confirm']){
         $login = $_POST['login'];
         $password = $_POST['password'];
@@ -24,6 +24,9 @@ if (!empty($_POST['login']) and !empty($_POST['password']) and !empty($_POST['em
         $created_at = date('Y-m-d H:i:s');
         $date = DateTime::createFromFormat('d.m.Y', $birthday);
         $country = $_POST['country'];
+        $name = $_POST['name'];
+        $surname = $_POST['surname'];
+        $patronymic = $_POST['patronymic'];
     
         $link = mysqli_connect('localhost', 'root', '', 'mydb');
         $query = "SELECT * FROM login WHERE login='$login'";
@@ -58,10 +61,11 @@ if (!empty($_POST['login']) and !empty($_POST['password']) and !empty($_POST['em
 
                 $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
 
-                $query = "INSERT INTO login SET login='$login', password='$password', email='$email', birthday='$birthday', country='$country', created_at='$created_at', salt='none'";
+                $query = "INSERT INTO login SET login='$login', password='$password', email='$email', birthday='$birthday', country='$country', created_at='$created_at', salt='none', name='$name', surname='$surname', patronymic='$patronymic'";
                 mysqli_query($link, $query);
     
-                $_SESSION['auth'] = true; // челик авторизован
+                $_SESSION['auth'] = true; // челик авторизован\
+                header('Location: login.php');
                 $id = mysqli_insert_id($link);
                 $_SESSION['id'] = $id;
             }
@@ -95,6 +99,9 @@ if (!empty($errors)) {
         <?php endif; ?>
         <input name="password" type="password" placeholder="А пароль че вводить не надо?!">
         <input type="password" name="confirm" placeholder="подтверди пароль а то малоли забыл">
+        <input name="name" placeholder="Назовись" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>">
+        <input name="surname" placeholder="Фамилию свое сюда" value="<?= htmlspecialchars($_POST['surname'] ?? '') ?>">
+        <input name="patronymic" placeholder="Отчество тоже" value="<?= htmlspecialchars($_POST['patronymic'] ?? '') ?>">
         <?php if (!empty($errors['email'])): ?>
             <p style="color: red;"><?= htmlspecialchars($errors['email']) ?></p>
         <?php endif; ?>

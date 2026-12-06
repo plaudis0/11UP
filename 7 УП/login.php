@@ -80,6 +80,7 @@
                 // Задание 4
                 $_SESSION['Complited'] = 'Вы вошли успешно крч';
                 $_SESSION['UserLogin'] = $login;
+                $_SESSION['auth_id'] = $user['id'];
                 // Задание 3 
                 header('Location: index.php');
                 die();
