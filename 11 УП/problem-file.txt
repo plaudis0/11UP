@@ -1,2 +1,1 @@
-новая строка из problem
-строка от master
+строка от problem
